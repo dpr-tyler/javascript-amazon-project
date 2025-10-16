@@ -1,1 +1,24 @@
 export const cart = [];
+
+export function addToCart(productId) {
+  const quantitySelection = document.querySelector(
+    `.js-quantity-selector-${productId}`
+  );
+  const addQuantity = Number(quantitySelection.value);
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  if (matchingItem) {
+    matchingItem.quantity += addQuantity;
+  } else {
+    cart.push({
+      productId,
+      quantity: addQuantity,
+    });
+  }
+}
