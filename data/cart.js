@@ -24,6 +24,7 @@ export function addToCart(productId) {
     `.js-quantity-selector-${productId}`
   );
   const addQuantity = Number(quantitySelection.value);
+
   let matchingItem;
 
   cart.forEach((cartItem) => {
@@ -75,6 +76,20 @@ export function updateQuantity(productId, newQuantity) {
       cartItem.quantity = newQuantity;
     }
   });
+
+  saveToStorage();
+}
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  matchingItem.deliveryOptionId = deliveryOptionId;
 
   saveToStorage();
 }
