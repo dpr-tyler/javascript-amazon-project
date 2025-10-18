@@ -32,21 +32,15 @@ export function getDeliveryOption(deliveryOptionId) {
 }
 
 export function calculateDeliveryDate(deliveryOption) {
-  const today = dayjs();
+  let deliveryDate = dayjs();
 
-  // ex. 7 days.
+  // ex. 7 days
   let daysToAdd = deliveryOption.deliveryDays;
 
-  // placeholder delivery date
-  let deliveryDays = 0;
-  let deliveryDate;
-
   while (daysToAdd > 0) {
-    //increment delivery day by 1
-    deliveryDays += 1;
-    deliveryDate = today.add(deliveryDays, "days");
+    deliveryDate = deliveryDate.add(1, "days");
 
-    //if not a weekend decrease deliveryday by 1
+    //if not a weekend decrease delivery days(daysToAdd) by 1
     if (!isWeekend(deliveryDate)) {
       daysToAdd -= 1;
     }

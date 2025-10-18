@@ -164,6 +164,9 @@ export function renderOrderSummary() {
       const productId = link.dataset.productId;
       handleQuantityInput(productId);
       renderPaymentSummary();
+
+      // update header quantity with new total
+      renderCheckoutHeader();
     });
   });
 
@@ -207,9 +210,6 @@ export function renderOrderSummary() {
     }
 
     container.classList.remove("is-editing-quantity");
-
-    // update header quantity with new total
-    renderCheckoutHeader();
   }
 
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
