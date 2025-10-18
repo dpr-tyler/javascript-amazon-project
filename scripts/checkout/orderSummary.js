@@ -14,6 +14,7 @@ import {
   getDeliveryOption,
 } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
   let cartSummaryHTML = "";
@@ -133,22 +134,23 @@ export function renderOrderSummary() {
       const productId = link.dataset.productId;
       removeFromCart(productId);
 
-      const container = document.querySelector(
-        `.js-cart-item-container-${productId}`
-      );
-      container.remove();
+      //   const container = document.querySelector(
+      //     `.js-cart-item-container-${productId}`
+      //   );
+      //   container.remove();
 
+      renderOrderSummary();
       renderPaymentSummary();
 
-      updateCheckoutQuantity();
+      renderCheckoutHeader();
     });
   });
 
-  function updateCheckoutQuantity() {
-    document.querySelector(
-      ".js-return-to-home-link"
-    ).innerHTML = `${calculateCartQuantity()} items`;
-  }
+  //   function updateCheckoutQuantity() {
+  //     document.querySelector(
+  //       ".js-return-to-home-link"
+  //     ).innerHTML = `${calculateCartQuantity()} items`;
+  //   }
 
   document.querySelectorAll(".js-update-quantity-link").forEach((link) => {
     link.addEventListener("click", () => {
@@ -182,6 +184,7 @@ export function renderOrderSummary() {
       // get ID from data attribute
       const productId = link.dataset.productId;
       handleQuantityInput(productId);
+      renderPaymentSummary();
     });
   });
 
@@ -212,7 +215,7 @@ export function renderOrderSummary() {
       // if new quantity is 0
       removeFromCart(productId);
       container.remove();
-      updateCheckoutQuantity();
+      renderCheckoutHeader();
     } else {
       // update quantity in cart
       updateQuantity(productId, newQuantity);
@@ -227,7 +230,7 @@ export function renderOrderSummary() {
     container.classList.remove("is-editing-quantity");
 
     // update header quantity with new total
-    updateCheckoutQuantity();
+    renderCheckoutHeader();
   }
 
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
@@ -239,5 +242,5 @@ export function renderOrderSummary() {
     });
   });
 
-  updateCheckoutQuantity();
+  //   updateCheckoutQuantity();
 }
