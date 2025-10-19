@@ -1,3 +1,5 @@
+import { deliveryOptions } from "./deliveryOptions.js";
+
 export let cart;
 
 loadFromStorage();
@@ -89,15 +91,26 @@ export function updateQuantity(productId, newQuantity) {
 }
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
-  let matchingItem;
+  let isDeliveryOption;
 
-  cart.forEach((cartItem) => {
-    if (productId === cartItem.productId) {
-      matchingItem = cartItem;
+  deliveryOptions.forEach((deliverOption) => {
+    if (deliverOption.id === deliveryOptionId) {
+      isDeliveryOption = true;
+    } else {
+      return;
     }
   });
 
-  matchingItem.deliveryOptionId = deliveryOptionId;
-
-  saveToStorage();
+  if (isDeliveryOption) {
+    let matchingItem;
+    cart.forEach((cartItem) => {
+      if (productId === cartItem.productId) {
+        matchingItem = cartItem;
+        matchingItem.deliveryOptionId = deliveryOptionId;
+        saveToStorage();
+      } else {
+        return;
+      }
+    });
+  }
 }
