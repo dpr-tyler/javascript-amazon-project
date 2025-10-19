@@ -93,6 +93,8 @@ describe("test suite: removeFromCart()", () => {
     removeFromCart(productId1);
 
     expect(cart[0].productId).toEqual(productId2);
+    expect(cart.length).toEqual(1);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
     expect(localStorage.setItem).toHaveBeenCalledWith(
       "cart",
       JSON.stringify([
@@ -108,8 +110,11 @@ describe("test suite: removeFromCart()", () => {
   it("does not remove a product that is not in the cart", () => {
     removeFromCart(productId3);
 
+    expect(cart.length).toEqual(2);
     expect(cart[0].productId).toEqual(productId1);
     expect(cart[1].productId).toEqual(productId2);
+    expect(cart[0].quantity).toEqual(2);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
     expect(localStorage.setItem).toHaveBeenCalledWith(
       "cart",
       JSON.stringify([
@@ -156,7 +161,11 @@ describe("test suite: updateDeliveryOption()", () => {
   it("updates the delivery option of a product in the cart", () => {
     updateDeliveryOption(productId1, "3");
 
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].quantity).toEqual(2);
     expect(cart[0].deliveryOptionId).toEqual("3");
+    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
     expect(localStorage.setItem).toHaveBeenCalledWith(
       "cart",
       JSON.stringify([
@@ -177,7 +186,10 @@ describe("test suite: updateDeliveryOption()", () => {
   it("does not update the delivery option of a product that is not in the cart", () => {
     updateDeliveryOption(productId3, "3");
 
+    expect(cart.length).toEqual(2);
     expect(cart[0].deliveryOptionId).toEqual("1");
+    expect(cart[0].quantity).toEqual(2);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(0);
     expect(localStorage.setItem).not.toHaveBeenCalledWith(
       "cart",
       JSON.stringify([
@@ -198,7 +210,11 @@ describe("test suite: updateDeliveryOption()", () => {
   it("does not update the delivery option of a product if the delivery option does not exist", () => {
     updateDeliveryOption(productId1, "4");
 
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].quantity).toEqual(2);
     expect(cart[0].deliveryOptionId).toEqual("1");
+    expect(localStorage.setItem).toHaveBeenCalledTimes(0);
     expect(localStorage.setItem).not.toHaveBeenCalledWith(
       "cart",
       JSON.stringify([
