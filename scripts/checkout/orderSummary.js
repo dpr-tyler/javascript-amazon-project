@@ -137,7 +137,7 @@ export function renderOrderSummary() {
   document.querySelectorAll(".js-delete-link").forEach((link) => {
     link.addEventListener("click", () => {
       const productId = link.dataset.productId;
-      removeFromCart(productId);
+      cart.removeFromCart(productId);
 
       renderOrderSummary();
       renderPaymentSummary();
@@ -209,12 +209,12 @@ export function renderOrderSummary() {
       alert("Quantity must be between 0 and 999");
     } else if (inputQuantity.value !== "" && newQuantity === 0) {
       // if new quantity is 0
-      removeFromCart(productId);
+      cart.removeFromCart(productId);
       container.remove();
       renderCheckoutHeader();
     } else {
       // update quantity in cart
-      updateQuantity(productId, newQuantity);
+      cart.updateQuantity(productId, newQuantity);
 
       // update label with new quantity
       const quantityLabel = document.querySelector(
