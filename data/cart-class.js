@@ -1,6 +1,6 @@
 import { deliveryOptions } from "./deliveryOptions.js";
 
-class Cart {
+export class Cart {
   cartItems;
   #localStorageKey;
 
@@ -101,27 +101,23 @@ class Cart {
     deliveryOptions.forEach((deliverOption) => {
       if (deliverOption.id === deliveryOptionId) {
         isDeliveryOption = true;
-      } else {
-        return;
       }
     });
 
     if (isDeliveryOption) {
       let matchingItem;
-      cart.forEach((cartItem) => {
+      this.cartItems.forEach((cartItem) => {
         if (productId === cartItem.productId) {
           matchingItem = cartItem;
           matchingItem.deliveryOptionId = deliveryOptionId;
           this.saveToStorage();
-        } else {
-          return;
         }
       });
     }
   }
 }
 
-const cart = new Cart("cart-oop");
+export const cart = new Cart("cart-oop");
 const businessCart = new Cart("cart-business");
 
 console.log(cart);
