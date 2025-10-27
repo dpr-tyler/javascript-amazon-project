@@ -1,12 +1,15 @@
 // import { cart, addToCart, calculateCartQuantity } from "../data/cart.js";
 import { cart } from "../data/cart-class.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-let productsHTML = "";
+loadProducts(renderProductsGrid);
 
-products.forEach((product) => {
-  productsHTML += `
+function renderProductsGrid() {
+  let productsHTML = "";
+
+  products.forEach((product) => {
+    productsHTML += `
     <div class="product-container">
     <div class="product-image-container">
       <img class="product-image"
@@ -59,39 +62,42 @@ products.forEach((product) => {
     </button>
   </div>
   `;
-});
+  });
 
-document.querySelector(".js-products-grid").innerHTML = productsHTML;
+  document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
-function updateCartQuantity() {
-  document.querySelector(".js-cart-quantity").innerHTML =
-    cart.calculateCartQuantity();
-}
-
-function displayMessage(productId, messageTimeout) {
-  const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-  addedMessage.classList.add("show-message");
-
-  if (messageTimeout) {
-    clearTimeout(messageTimeout);
+  function updateCartQuantity() {
+    document.querySelector(".js-cart-quantity").innerHTML =
+      cart.calculateCartQuantity();
   }
 
-  const timeoutId = setTimeout(() => {
-    addedMessage.classList.remove("show-message");
-  }, 2000);
+  function displayMessage(productId, messageTimeout) {
+    const addedMessage = document.querySelector(
+      `.js-added-to-cart-${productId}`
+    );
+    addedMessage.classList.add("show-message");
 
-  messageTimeout = timeoutId;
-}
+    if (messageTimeout) {
+      clearTimeout(messageTimeout);
+    }
 
-document.querySelectorAll(".js-add-to-cart").forEach((button) => {
-  let messageTimeout;
+    const timeoutId = setTimeout(() => {
+      addedMessage.classList.remove("show-message");
+    }, 2000);
 
-  button.addEventListener("click", () => {
-    const { productId } = button.dataset;
-    cart.addToCart(productId);
-    updateCartQuantity();
-    displayMessage(productId, messageTimeout);
+    messageTimeout = timeoutId;
+  }
+
+  document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+    let messageTimeout;
+
+    button.addEventListener("click", () => {
+      const { productId } = button.dataset;
+      cart.addToCart(productId);
+      updateCartQuantity();
+      displayMessage(productId, messageTimeout);
+    });
   });
-});
 
-updateCartQuantity();
+  updateCartQuantity();
+}
