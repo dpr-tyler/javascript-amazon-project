@@ -76,6 +76,9 @@ describe("test suite: Clothing", () => {
 
     expect(clothing.getStarsUrl()).toEqual("images/ratings/rating-45.png");
     expect(clothing.getPrice()).toEqual("$7.99");
+    expect(clothing.extraInfoHTML()).toContain(
+      `<a href="images/clothing-size-chart.png" target="_blank">`
+    );
     expect(clothing.extraInfoHTML()).toContain("Size chart");
   });
 });
@@ -118,6 +121,12 @@ describe("test suite: Appliance", () => {
 
     expect(appliance.getStarsUrl()).toEqual("images/ratings/rating-50.png");
     expect(appliance.getPrice()).toEqual("$18.99");
+    expect(appliance.extraInfoHTML()).toContain(
+      `<a href="images/appliance-instructions.png" target="_blank">`
+    );
+    expect(appliance.extraInfoHTML()).toContain(
+      `<a href="images/appliance-warranty.png" target="_blank">`
+    );
     expect(appliance.extraInfoHTML()).toContain("Instructions");
     expect(appliance.extraInfoHTML()).toContain("Warranty");
   });

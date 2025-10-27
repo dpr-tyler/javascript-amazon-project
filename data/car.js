@@ -24,8 +24,15 @@ class Car {
       //   if (this.speed + 5 <= 200) {
       //     this.speed += 5;
       //   }
-      this.speed = Math.min(Math.max(this.speed + 5, 0), 200);
+      // this.speed = Math.min(Math.max(this.speed + 5, 0), 200);
+      this.speed += 5;
+
       this.isMoving = true;
+    }
+
+    // Limit the speed to 200.
+    if (this.speed > 200) {
+      this.speed = 200;
     }
   }
 
@@ -33,12 +40,20 @@ class Car {
     // if (this.speed >= 2) {
     //   this.speed -= 2;
     // }
-    this.speed = Math.min(Math.max(this.speed - 2, 0), 200);
+    // this.speed = Math.min(Math.max(this.speed - 2, 0), 200);
+    this.speed -= 5;
+
+    // Limit the speed to 0.
+    if (this.speed < 0) {
+      this.speed = 0;
+    }
+
     this.isMoving = false;
   }
 
   openTrunk() {
-    if (!this.isMoving) {
+    // if (!this.isMoving) {
+    if (this.speed === 0) {
       this.isTrunkOpen = true;
     }
   }
@@ -73,7 +88,13 @@ class RaceCar extends Car {
     // if (this.speed + this.acceleration <= 300) {
     //   this.speed += this.acceleration;
     // }
-    this.speed = Math.min(Math.max(this.speed + this.acceleration, 0), 300);
+    // this.speed = Math.min(Math.max(this.speed + this.acceleration, 0), 300);
+    this.speed += this.acceleration;
+
+    if (this.speed > 300) {
+      this.speed = 300;
+    }
+
     this.isMoving = true;
   }
 
