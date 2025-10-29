@@ -32,6 +32,11 @@ export class Cart {
     localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
+  clearCart() {
+    this.cartItems = [];
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
+  }
+
   addToCart(productId) {
     // const quantitySelection = document.querySelector(
     //   `.js-quantity-selector-${productId}`
