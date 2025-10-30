@@ -2,8 +2,7 @@
 import { cart } from "../data/cart-class.js";
 import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
-
-loadProducts(renderProductsGrid);
+import { renderHeader } from "./components/header.js";
 
 function renderProductsGrid() {
   let productsHTML = "";
@@ -67,8 +66,11 @@ function renderProductsGrid() {
   document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
   function updateCartQuantity() {
-    document.querySelector(".js-cart-quantity").innerHTML =
-      cart.calculateCartQuantity();
+    const cartQuantityElement = document.querySelector(".js-cart-quantity");
+    if (cartQuantityElement) {
+      // Add safety check
+      cartQuantityElement.innerHTML = cart.calculateCartQuantity();
+    }
   }
 
   function displayMessage(productId, messageTimeout) {
@@ -96,8 +98,12 @@ function renderProductsGrid() {
       cart.addToCart(productId);
       updateCartQuantity();
       displayMessage(productId, messageTimeout);
+      renderHeader();
     });
   });
 
   updateCartQuantity();
 }
+
+renderHeader();
+loadProducts(renderProductsGrid);

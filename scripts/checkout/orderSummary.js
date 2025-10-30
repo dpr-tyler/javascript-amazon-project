@@ -22,11 +22,13 @@ export function renderOrderSummary() {
       ? `<p>Your cart is empty.</p><br><button style="padding: 12px" class="button-primary empty-state-button">View Products</button>`
       : "";
   document.querySelector(".empty-state").innerHTML = emptyState;
-  document
-    .querySelector(".empty-state-button")
-    .addEventListener("click", () => {
+  const emptyStateButton = document.querySelector(".empty-state-button");
+
+  if (emptyStateButton) {
+    emptyStateButton.addEventListener("click", () => {
       window.location.href = "amazon.html";
     });
+  }
 
   let cartSummaryHTML = "";
 
