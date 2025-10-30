@@ -3,47 +3,10 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { formatCurrency } from "./utils/money.js";
 import { products, getProduct, loadProductsFetch } from "../data/products.js";
 import { cart } from "../data/cart-class.js";
-
-function renderHeader() {
-  let headerHTML = "";
-
-  headerHTML += `
-        <div class="amazon-header-left-section">
-            <a href="amazon.html" class="header-link">
-                <img class="amazon-logo"
-                    src="images/amazon-logo-white.png">
-                <img class="amazon-mobile-logo"
-                    src="images/amazon-mobile-logo-white.png">
-            </a>
-        </div>
-
-        <div class="amazon-header-middle-section">
-            <input class="search-bar" type="text" placeholder="Search">
-
-            <button class="search-button">
-                <img class="search-icon" src="images/icons/search-icon.png">
-            </button>
-        </div>
-
-        <div class="amazon-header-right-section">
-            <a class="orders-link header-link" href="orders.html">
-                <span class="returns-text">Returns</span>
-                <span class="orders-text">& Orders</span>
-            </a>
-
-            <a class="cart-link header-link" href="checkout.html">
-                <img class="cart-icon" src="images/icons/cart-icon.png">
-                <div class="cart-quantity">${cart.calculateCartQuantity()}</div>
-                <div class="cart-text">Cart</div>
-            </a>
-        </div>
-    `;
-
-  document.querySelector(".amazon-header").innerHTML = headerHTML;
-}
+import { renderHeader } from "./components/header.js";
 
 async function renderOrders() {
-  console.log(orders);
+  //   console.log(orders);
 
   try {
     await loadProductsFetch();
@@ -51,11 +14,11 @@ async function renderOrders() {
     console.log(error);
   }
 
-  console.log(products);
+  //   console.log(products);
   let ordersHTML = "";
 
   orders.forEach((order) => {
-    console.log(order);
+    // console.log(order);
 
     ordersHTML += `
        <div class="order-container">
@@ -85,14 +48,20 @@ async function renderOrders() {
     `;
   });
 
-  document.querySelector(".orders-grid").innerHTML = ordersHTML;
+  const ordersGrid = document.querySelector(".orders-grid");
+
+  if (!ordersGrid) {
+    return;
+  }
+
+  ordersGrid.innerHTML = ordersHTML;
 
   document.querySelectorAll(".buy-again-button").forEach((button) => {
     button.addEventListener("click", () => {
       const productId = button.dataset.productId;
       cart.addToCart(productId);
 
-      console.log(cart);
+      //   console.log(cart);
       renderHeader();
     });
   });
@@ -103,7 +72,10 @@ function renderProducts(products, orderId) {
 
   products.forEach((product) => {
     const matchingProduct = getProduct(product.productId);
-    console.log(matchingProduct);
+    // console.log(matchingProduct);
+    // console.log(product);
+    // console.log(product.estimatedDeliveryTime);
+    // console.log(dayjs(product.estimatedDeliveryTime).format("MMMM D"));
 
     productsHTML += `
         <div class="product-image-container">

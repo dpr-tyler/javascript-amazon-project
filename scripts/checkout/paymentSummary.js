@@ -6,6 +6,7 @@ import { formatCurrency } from "../utils/money.js";
 import { addOrder } from "../../data/orders.js";
 
 export function renderPaymentSummary() {
+  console.log(cart);
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
@@ -61,7 +62,9 @@ export function renderPaymentSummary() {
         </div>
     </div>
 
-    <button class="place-order-button button-primary js-place-order">
+    <button class="place-order-button button-primary js-place-order" ${
+      cart.cartItems.length === 0 ? "disabled" : ""
+    }>
         Place your order
     </button>
   `;

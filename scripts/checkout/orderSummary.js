@@ -17,6 +17,17 @@ import { renderPaymentSummary } from "./paymentSummary.js";
 import { renderCheckoutHeader } from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
+  const emptyState =
+    cart.cartItems.length === 0
+      ? `<p>Your cart is empty.</p><br><button style="padding: 12px" class="button-primary empty-state-button">View Products</button>`
+      : "";
+  document.querySelector(".empty-state").innerHTML = emptyState;
+  document
+    .querySelector(".empty-state-button")
+    .addEventListener("click", () => {
+      window.location.href = "amazon.html";
+    });
+
   let cartSummaryHTML = "";
 
   cart.cartItems.forEach((cartItem) => {
