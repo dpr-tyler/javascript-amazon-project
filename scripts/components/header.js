@@ -36,4 +36,20 @@ export function renderHeader() {
     `;
 
   document.querySelector(".amazon-header").innerHTML = headerHTML;
+
+  document.querySelector(".search-button").addEventListener("click", () => {
+    const searchTerm = document.querySelector(".search-bar").value;
+    console.log(searchTerm);
+
+    window.location.href = `amazon.html?search=${searchTerm}`;
+  });
+
+  document.querySelector(".search-bar").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const searchTerm = event.target.value;
+      console.log(searchTerm);
+
+      window.location.href = `amazon.html?search=${searchTerm}`;
+    }
+  });
 }
