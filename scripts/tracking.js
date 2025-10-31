@@ -37,9 +37,9 @@ async function renderTracking() {
             View all orders
         </a>
 
-        <div class="delivery-date">Arriving on ${dayjs(
-          product.estimatedDeliveryTime
-        ).format("dddd, MMMM D")}</div>
+        <div class="delivery-date">${deliveryMessage} on ${dayjs(
+    product.estimatedDeliveryTime
+  ).format("dddd, MMMM D")}</div>
         <div class="product-info">
             ${matchingProduct.name}
         </div>
@@ -68,7 +68,7 @@ async function renderTracking() {
         </div>
 
         <div class="progress-bar-container">
-            <div style="width:${deliveryProgress}%" class="progress-bar"></div>
+            <div style="width: ${deliveryProgress}%" class="progress-bar"></div>
         </div>
     `;
 
@@ -86,10 +86,12 @@ function getOrderProduct(products, productId) {
   return products.find((product) => product.productId === productId);
 }
 
+let deliveryMessage;
+
 function getDeliveryProgress(orderTime, deliveryTime) {
-  const current = dayjs().valueOf();
-  const order = dayjs(orderTime).valueOf();
-  const delivery = dayjs(deliveryTime).valueOf();
+  const today = dayjs();
+  const order = dayjs(orderTime);
+  const delivery = dayjs(deliveryTime);
 
   //   console.log(current);
   //   console.log(orderTime);
@@ -99,7 +101,10 @@ function getDeliveryProgress(orderTime, deliveryTime) {
   //   console.log(order);
   //   console.log(delivery);
 
-  const progress = ((current - order) / (delivery - order)) * 100;
+  const progress = ((today - order) / (delivery - order)) * 100;
   console.log(progress);
+
+  deliveryMessage = today < delivery ? "Arriving" : "Delivered";
+
   return progress;
 }

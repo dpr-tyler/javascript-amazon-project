@@ -17,11 +17,17 @@ import { renderPaymentSummary } from "./paymentSummary.js";
 import { renderCheckoutHeader } from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
-  const emptyState =
+  const emptyStateContent =
     cart.cartItems.length === 0
       ? `<p>Your cart is empty.</p><br><button style="padding: 12px" class="button-primary empty-state-button">View Products</button>`
       : "";
-  document.querySelector(".empty-state").innerHTML = emptyState;
+
+  const emptyStateHTML = document.querySelector(".empty-state");
+
+  if (emptyStateHTML) {
+    emptyStateHTML.innerHTML = emptyStateContent;
+  }
+
   const emptyStateButton = document.querySelector(".empty-state-button");
 
   if (emptyStateButton) {

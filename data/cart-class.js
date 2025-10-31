@@ -34,7 +34,7 @@ export class Cart {
 
   clearCart() {
     this.cartItems = [];
-    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
+    this.saveToStorage();
   }
 
   addToCart(productId) {
